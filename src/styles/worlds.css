@@ -1,0 +1,967 @@
+/* Shared structure */
+
+main {
+  overflow-x: clip;
+}
+
+.world {
+  /* Empty sky between planets. The camera crosses it. */
+  margin-bottom: 110vh;
+}
+
+.world-neptune {
+  margin-bottom: 0;
+}
+
+.panel {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 104px var(--edge) calc(var(--bar) + 36px);
+}
+
+/* Second panels sit well apart, so the camera has room to move around the planet. */
+.arrival + .panel {
+  margin-top: 55vh;
+}
+
+.panel > :not(h1, h2) {
+  position: relative;
+  z-index: 2;
+}
+
+.arrival,
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: 24px;
+}
+
+.arrival h2,
+.hero h1 {
+  position: relative;
+  grid-column: 1 / -1;
+  font: inherit;
+}
+
+.name {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: max-content;
+  font: 800 var(--name, 12vw)/0.86 var(--display);
+  font-stretch: 50%;
+  letter-spacing: -0.015em;
+  transition: font-stretch 1.6s var(--ease-out);
+}
+
+.world[data-active='true'] .name {
+  font-stretch: var(--stretch, 150%);
+}
+
+.division {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 0.5em;
+  font: 600 clamp(1.375rem, 2.1vw, 2rem)/1.15 var(--text);
+  color: var(--accent);
+}
+
+.intro {
+  align-self: end;
+  grid-column: 1 / span 5;
+}
+
+.statement {
+  font: 700 clamp(1.875rem, 3.3vw, 3.25rem)/1.06 var(--display);
+  font-stretch: 78%;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: min(46ch, 33vw);
+  margin-top: 18px;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.panel h3 {
+  text-wrap: balance;
+}
+
+/* Still images are opaque, so names move in front of them. */
+[data-mode='still'] .name {
+  z-index: 2;
+}
+
+/* 00 Sun */
+
+.hero {
+  --name: 14vw;
+  padding-top: 92px;
+}
+
+.hero .statement {
+  font-stretch: 84%;
+}
+
+.hero .intro {
+  grid-column: 1 / span 4;
+}
+
+.hero .division,
+.hero .lead {
+  color: var(--ink);
+}
+
+.hero .button {
+  margin-top: 30px;
+}
+
+.scroll-cue {
+  position: absolute !important;
+  right: var(--edge);
+  top: calc(100svh - var(--bar) - 92px);
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  font-weight: 600;
+  text-shadow: 0 0 14px #000, 0 0 4px #000;
+}
+
+/* A photon leaving the Sun. */
+.photon {
+  position: relative;
+  width: 2px;
+  height: 64px;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.55);
+}
+
+.photon::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45%;
+  background: #fff;
+  animation: photon 1.9s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+
+@keyframes photon {
+  from { transform: translateY(-110%); }
+  to { transform: translateY(240%); }
+}
+
+/* 01 Mercury: name stands tall at the left, the planet takes the right */
+
+.world-mercury {
+  --name: 17vw;
+}
+
+.world-mercury .name {
+  letter-spacing: 0.01em;
+}
+
+.mercury-detail {
+  display: grid;
+  grid-template-columns: 1fr minmax(40vw, 80vh) 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.extreme h3 {
+  font-size: 1.125rem;
+}
+
+.extreme h3 span {
+  display: block;
+  margin-bottom: 4px;
+  font: 750 clamp(2.5rem, 4.4vw, 4.5rem)/1 var(--display);
+  font-stretch: 56%;
+}
+
+.extreme p,
+.extreme-bridge p {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+.extreme-cold h3 span { color: #9fb6d6; }
+.extreme-hot h3 span { color: #ffb27a; }
+.extreme-hot { grid-column: 3; }
+
+.extreme-bridge {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 50ch;
+  text-align: center;
+}
+
+/* 02 Venus: the planet enters from the left, copy keeps to the right */
+
+.world-venus {
+  --name: 15vw;
+}
+
+.world-venus .arrival h2,
+.world-uranus .arrival h2 {
+  justify-self: end;
+  text-align: right;
+}
+
+.world-venus .intro {
+  grid-column: 8 / -1;
+}
+
+.venus-detail,
+.uranus-detail {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 24px;
+}
+
+.studies {
+  grid-column: 7 / -1;
+}
+
+.studies dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 40px;
+}
+
+dt {
+  font-weight: 650;
+  font-size: 1.1875rem;
+}
+
+dd {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+.radar-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  margin-top: 44px;
+  font-weight: 650;
+}
+
+.switch-track {
+  position: relative;
+  width: 60px;
+  height: 32px;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  transition: background-color 0.3s;
+}
+
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s;
+}
+
+[aria-checked='true'] .switch-track {
+  background: var(--accent);
+}
+
+[aria-checked='true'] .switch-track::after {
+  transform: translateX(28px);
+  background: #000;
+}
+
+/* 03 Earth: small, centred, alone */
+
+.world-earth {
+  --name: 11vw;
+}
+
+.world-earth .arrival h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.world-earth .intro {
+  grid-column: 2 / span 10;
+  text-align: center;
+}
+
+.world-earth .statement {
+  font-size: clamp(2.125rem, 4.6vw, 4.75rem);
+}
+
+.world-earth .lead {
+  max-width: 58ch;
+  margin-inline: auto;
+}
+
+.history {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px;
+  margin-top: 4vh;
+}
+
+.history time {
+  display: block;
+  font: 700 clamp(1.75rem, 2.6vw, 2.5rem)/1 var(--display);
+  font-stretch: 70%;
+}
+
+.history li {
+  padding-top: 18px;
+  border-top: 2px solid var(--accent);
+}
+
+.history p {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.promise {
+  max-width: 30ch;
+  margin-top: 5vh;
+  font: 600 clamp(1.375rem, 1.9vw, 1.875rem)/1.25 var(--text);
+  text-wrap: balance;
+}
+
+/* 04 Mars */
+
+.world-mars {
+  --name: 22vw;
+}
+
+.mars-detail {
+  display: grid;
+  align-content: end;
+}
+
+.mars-detail h3 {
+  font: 700 clamp(1.875rem, 3.3vw, 3.25rem)/1.06 var(--display);
+  font-stretch: 64%;
+}
+
+.habitat {
+  margin-inline: calc(-1 * var(--edge));
+  overflow: hidden;
+}
+
+.habitat svg {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(255 196 168 / 0.5);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.habitat .ground { fill: #1b0c07; stroke: none; }
+.habitat .strata { stroke: rgb(255 138 92 / 0.2); stroke-dasharray: 3 9; }
+.habitat .ice { fill: rgb(150 205 230 / 0.22); stroke: rgb(170 220 240 / 0.6); }
+.habitat .dots { stroke-width: 4; }
+.habitat .fill { fill: transparent; stroke: none; transition: fill 0.35s; }
+.habitat .part { transition: stroke 0.35s; }
+.habitat .part[data-on='true'] { stroke: #fff1e6; }
+.habitat .part[data-on='true'] .fill { fill: rgb(255 138 92 / 0.34); }
+.habitat .part[data-on='true'] .leaves { stroke: #9fdc7c; }
+.habitat .part[data-on='true'] .ice { fill: rgb(150 215 240 / 0.6); }
+
+.habitat-parts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px;
+  margin-top: 10px;
+}
+
+.habitat-parts button {
+  align-self: start;
+  padding-top: 14px;
+  border-top: 2px solid var(--line);
+  transition: border-color 0.3s;
+}
+
+.habitat-parts button:hover,
+.habitat-parts button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.part-name {
+  display: block;
+  font-weight: 650;
+  font-size: 1.125rem;
+}
+
+.part-text {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* 05 Jupiter: overhead, pressing the widest name on the page downwards */
+
+.world-jupiter {
+  --name: 13.4vw;
+}
+
+.world-jupiter .arrival {
+  grid-template-rows: 1fr auto;
+}
+
+.world-jupiter .arrival h2 {
+  align-self: end;
+}
+
+.world-jupiter .intro {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.world-jupiter .lead {
+  margin-top: 4px;
+}
+
+.jupiter-detail,
+.saturn-detail {
+  display: grid;
+  align-items: center;
+}
+
+.missions {
+  width: min(58%, 760px);
+  margin-left: auto;
+}
+
+.missions ul {
+  position: relative;
+  display: grid;
+  gap: 30px;
+}
+
+/* Today, drawn through every mission. */
+.missions ul::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--now);
+  width: 2px;
+  background: linear-gradient(var(--line), var(--line));
+}
+
+.missions h3 {
+  font: 700 1.625rem/1.1 var(--display);
+  font-stretch: 105%;
+}
+
+.missions li p {
+  max-width: 60ch;
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+.span {
+  position: relative;
+  height: 30px;
+  margin-top: 10px;
+}
+
+.span::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(100% - var(--to)) 0 var(--from);
+  border-radius: 15px;
+  background: var(--accent);
+}
+
+.span-years {
+  position: absolute;
+  left: calc(var(--from) + 14px);
+  line-height: 30px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #1a0f06;
+}
+
+.axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.axis-now {
+  position: absolute;
+  left: var(--now);
+  translate: -50%;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* 06 Saturn: the rings cross the name */
+
+.world-saturn {
+  --name: 15.4vw;
+}
+
+.world-saturn .arrival h2 {
+  padding-top: 6vh;
+}
+
+.world-saturn .intro {
+  grid-column: 1 / span 5;
+}
+
+.experiments {
+  width: min(58%, 620px);
+}
+
+.experiments details {
+  border-bottom: 1px solid var(--line);
+  interpolate-size: allow-keywords;
+}
+
+.experiments summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  font: 650 clamp(1.5rem, 2.3vw, 2.125rem)/1.1 var(--display);
+  font-stretch: 100%;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.experiments summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A ring seen edge-on opens to face you. */
+.experiments summary::after {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  transform: scaleY(0.28) rotate(0.001deg);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.experiments summary:hover,
+.experiments [open] summary {
+  color: var(--accent);
+}
+
+.experiments [open] summary::after {
+  transform: none;
+}
+
+.experiments details::details-content {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.45s var(--ease-out), content-visibility 0.45s allow-discrete;
+}
+
+.experiments details[open]::details-content {
+  height: auto;
+}
+
+.experiments p {
+  max-width: 54ch;
+  padding-bottom: 24px;
+  color: var(--ink-soft);
+}
+
+/* 07 Uranus */
+
+.world-uranus {
+  --name: 13vw;
+}
+
+.world-uranus .intro {
+  grid-column: 8 / -1;
+}
+
+.questions {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 38px;
+}
+
+.questions dt {
+  font: 650 clamp(1.5rem, 2.2vw, 2.125rem)/1.12 var(--display);
+  font-stretch: 82%;
+  text-wrap: balance;
+}
+
+/* 08 Neptune */
+
+.world-neptune {
+  --name: 12vw;
+}
+
+.neptune-farewell {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  margin-bottom: 40vh;
+}
+
+.neptune-farewell > div {
+  grid-column: 6 / -1;
+}
+
+.neptune-farewell h3 {
+  font: 700 clamp(2rem, 3.9vw, 4rem)/1.05 var(--display);
+  font-stretch: 92%;
+}
+
+.neptune-farewell .button {
+  margin-top: 32px;
+}
+
+/* Short laptops */
+@media (min-width: 961px) and (max-height: 760px) {
+  .panel {
+    padding-top: 84px;
+    padding-bottom: calc(var(--bar) + 12px);
+  }
+
+  .studies dl {
+    gap: 22px 32px;
+  }
+
+  .world-earth .statement {
+    font-size: 2.75rem;
+  }
+
+  .world-jupiter {
+    --name: min(13.4vw, 21vh);
+  }
+
+  .missions ul {
+    gap: 12px;
+  }
+
+  .missions li p {
+    max-width: none;
+  }
+
+  .span {
+    height: 26px;
+    margin-top: 6px;
+  }
+
+  .span-years {
+    line-height: 26px;
+  }
+
+  .axis {
+    margin-top: 8px;
+  }
+
+  .footer-columns,
+  .scale-strip {
+    margin-top: 24px;
+  }
+
+  .footer-legal {
+    margin-top: 16px;
+  }
+
+  .habitat svg {
+    max-height: 40vh;
+  }
+}
+
+/* Tablet and phone: planet above, copy below, details as long reads over a dimmed sky */
+@media (max-width: 960px) {
+  .panel {
+    padding-top: 76px;
+    padding-bottom: calc(var(--bar) + 32px);
+  }
+
+  .world {
+    --name: 21vw;
+    margin-bottom: 80vh;
+  }
+
+  .arrival + .panel {
+    margin-top: 40vh;
+  }
+
+  .world .arrival h2 {
+    display: block;
+    text-align: left;
+    justify-self: start;
+    align-self: start;
+    padding-top: 0;
+  }
+
+  .world .intro,
+  .hero .intro {
+    display: block;
+    grid-column: 1 / -1;
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .world .arrival {
+    grid-template-rows: auto 1fr;
+  }
+
+  .world .statement {
+    font-size: clamp(1.875rem, 7.6vw, 3.25rem);
+  }
+
+  .world .lead {
+    max-width: 46ch;
+    margin: 14px 0 0;
+  }
+
+  .world-sun { --name: 18.2vw; }
+  .world-mercury { --name: 30vw; }
+  .world-mars { --name: 36vw; }
+  .world-earth { --name: 25vw; }
+  .world-jupiter { --name: 13.8vw; }
+  .world-saturn { --name: 15.4vw; }
+  .world-uranus { --name: 18.5vw; }
+  .world-neptune { --name: 16vw; margin-bottom: 0; }
+
+  /* Jupiter hangs from the top edge here too, so its name drops below it. */
+  .world-jupiter .arrival {
+    grid-template-rows: 1fr auto;
+  }
+
+  .world-jupiter .arrival h2 {
+    align-self: end;
+    margin-bottom: 22px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .division {
+    text-shadow: 0 0 12px #000, 0 0 3px #000;
+  }
+
+  .world .intro {
+    text-shadow: 0 0 18px #000, 0 0 5px #000;
+  }
+
+  .missions,
+  .experiments {
+    width: 100%;
+  }
+
+  /* Long reads carry their own night with them, so the planet never sits behind small text. */
+  .studies,
+  .questions {
+    margin-inline: calc(-1 * var(--edge));
+    padding: 56px var(--edge);
+    background: linear-gradient(transparent, #000 56px calc(100% - 56px), transparent);
+  }
+
+  /* The Sun sets behind the copy. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 34svh 0 auto;
+    height: 66svh;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.86) 42%, #000 75%);
+  }
+
+  /* Short missions have no room for their years on a phone, so the years sit above the bar. */
+  .span {
+    height: 40px;
+    margin-top: 6px;
+  }
+
+  .span::before {
+    top: 28px;
+  }
+
+  .span-years {
+    left: 0;
+    color: var(--accent);
+    line-height: 24px;
+  }
+
+  .mercury-detail,
+  .venus-detail,
+  .uranus-detail,
+  .neptune-farewell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .mercury-detail > *,
+  .venus-detail > *,
+  .uranus-detail > *,
+  .neptune-farewell > div {
+    grid-column: 1;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .mercury-detail {
+    align-content: space-between;
+    gap: 40px;
+  }
+
+  .extreme h3 span {
+    font-size: 4.25rem;
+  }
+
+  .extreme,
+  .extreme-bridge {
+    max-width: 34rem;
+  }
+
+  .extreme-hot {
+    justify-self: end;
+    text-align: right;
+  }
+
+  /* Leave the planet and its radar view clear above the text. */
+  .venus-detail {
+    padding-top: 52svh;
+  }
+
+  .uranus-detail {
+    padding-top: 44svh;
+  }
+
+  .studies dl {
+    gap: 26px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+
+  .radar-switch {
+    position: sticky;
+    bottom: calc(var(--bar) + 12px);
+    margin-top: 0;
+    margin-bottom: 28px;
+    padding: 0 20px 0 12px;
+    border-radius: 24px;
+    background: #17100a;
+  }
+
+  .studies {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .history {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .history li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .history time {
+    font-size: 2rem;
+    color: var(--accent);
+  }
+
+  .history p {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* The drawing becomes a window that pans to the selected part. */
+  .mars-detail {
+    align-content: center;
+  }
+
+  .habitat {
+    margin-top: 12px;
+  }
+
+  .habitat svg {
+    width: 250vw;
+    max-width: none;
+    max-height: none;
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  .habitat[data-part='shield'] svg { transform: translateX(-60vw); }
+  .habitat[data-part='living'] svg { transform: translateX(-24vw); }
+  .habitat[data-part='greenhouse'] svg { transform: translateX(-84vw); }
+  .habitat[data-part='water'] svg { transform: translateX(-138vw); }
+  .habitat[data-part='power'] svg { transform: translateX(-150vw); }
+
+  .habitat-parts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .habitat-parts button {
+    padding: 14px 0;
+    border-top-width: 1px;
+  }
+
+  .part-text {
+    display: none;
+    font-size: 1rem;
+  }
+
+  [aria-pressed='true'] .part-text {
+    display: block;
+  }
+
+  .neptune-farewell {
+    margin-bottom: 20vh;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 960px) {
+  .world .intro,
+  .neptune-farewell > div {
+    max-width: 38rem;
+  }
+
+  .habitat svg {
+    width: 160vw;
+  }
+
+  .habitat[data-part] svg { transform: translateX(-30vw); }
+  .habitat[data-part='living'] svg { transform: none; }
+  .habitat[data-part='water'] svg,
+  .habitat[data-part='power'] svg { transform: translateX(-60vw); }
+}
